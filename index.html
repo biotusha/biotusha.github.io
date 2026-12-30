@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>БИО ТЮША — Анастасия Владиславовна | Репетитор по биологии</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root { --bg:#fbe8ef; --white:#ffffff; --pink-accent:#e05286; --pink-dark:#b83264; --green-soft:#e6f4ea; --green-accent:#367847; --line:#1e1e1e; --muted:#4a4a4a; }
+    * { box-sizing:border-box; margin:0; padding:0; border-radius:0 !important; }
+    html, body { max-width:100%; overflow-x:hidden; scroll-behavior:smooth; }
+    body { font-family:'Montserrat',sans-serif; background:var(--bg); color:var(--line); line-height:1.5; }
+    h1, h2, h3, .logo, .quote { font-family:'Manrope',sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; display:block; }
+    .page-frame { max-width:1120px; margin:0 auto; border-left:1px solid var(--line); border-right:1px solid var(--line); background:var(--bg); }
+    header { position:sticky; top:0; z-index:100; background:var(--bg); border-bottom:1px solid var(--line); }
+    .nav { display:flex; justify-content:space-between; align-items:center; height:64px; padding:0 24px; gap:12px; }
+    .logo { font-weight:800; font-size:18px; letter-spacing:-0.02em; color:var(--line); white-space:nowrap; }
+    .logo span { color:var(--pink-accent); }
+    .nav-links { display:flex; gap:18px; font-size:13px; font-weight:600; }
+    .nav-links a:hover { color:var(--pink-accent); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; text-align:center; background:var(--pink-accent); color:#fff; font-weight:600; padding:12px 22px; border:1px solid var(--line); cursor:pointer; font-size:14px; transition:0.15s; }
+    .btn:hover { background:var(--line); color:#fff; }
+    .btn-green { background:var(--green-accent); color:#fff; }
+    .btn-outline { background:var(--white); color:var(--line); }
+    .btn-outline:hover { background:var(--pink-accent); color:#fff; }
+    .hero { display:grid; grid-template-columns:1.25fr 0.75fr; border-bottom:1px solid var(--line); }
+    .hero-left { padding:48px 36px; border-right:1px solid var(--line); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+    .badge { display:inline-block; background:var(--white); border:1px solid var(--line); font-weight:700; font-size:12px; padding:5px 12px; margin-bottom:18px; }
+    h1 { font-size:clamp(28px,4vw,44px); font-weight:800; line-height:1.12; letter-spacing:-0.03em; margin-bottom:16px; }
+    h1 span { color:var(--pink-accent); }
+    .hero-subtext { font-size:15px; color:var(--muted); margin-bottom:24px; max-width:500px; font-weight:500; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; }
+    .tag { background:var(--white); border:1px solid var(--line); padding:5px 12px; font-size:12px; font-weight:600; }
+    .hero-photo { background:var(--white); display:flex; align-items:center; justify-content:center; overflow:hidden; min-height:380px; }
+    .hero-photo img { width:100%; height:100%; object-fit:cover; }
+    .photo-placeholder { text-align:center; padding:24px; font-weight:600; font-size:13px; color:var(--muted); }
+    .marquee { width:100%; background:var(--white); border-bottom:1px solid var(--line); padding:12px 0; overflow:hidden; display:flex; user-select:none; }
+    .marquee-track { display:flex; flex-shrink:0; min-width:100%; animation:scroll 22s linear infinite; }
+    .marquee-track span { font-size:13px; font-weight:600; white-space:nowrap; padding-right:16px; }
+    @keyframes scroll { 0% { transform:translateX(0); } 100% { transform:translateX(-100%); } }
+    .quote-box { padding:48px 28px; border-bottom:1px solid var(--line); text-align:center; }
+    .quote { font-size:clamp(20px,3vw,28px); font-weight:800; max-width:780px; margin:0 auto; line-height:1.3; letter-spacing:-0.02em; }
+    .quote span { color:var(--pink-accent); }
+    .sec-head { padding:36px 32px 24px; border-bottom:1px solid var(--line); }
+    h2 { font-size:clamp(24px,3.2vw,32px); font-weight:800; letter-spacing:-0.02em; margin-bottom:6px; }
+    .sub { color:var(--muted); font-size:14px; }
+    .bento-3 { display:grid; grid-template-columns:repeat(3,1fr); }
+    .bento-3 > .cell { background:var(--white); padding:28px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .bento-3 > .cell:nth-child(3n) { border-right:none; }
+    .bento-2 { display:grid; grid-template-columns:repeat(2,1fr); }
+    .bento-2 > .cell { background:var(--white); padding:32px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); display:flex; flex-direction:column; justify-content:space-between; }
+    .bento-2 > .cell:nth-child(2n) { border-right:none; }
+    .num { font-size:12px; font-weight:700; background:var(--bg); border:1px solid var(--line); display:inline-block; padding:3px 10px; margin-bottom:14px; }
+    .cell h3 { font-size:18px; font-weight:800; margin-bottom:8px; }
+    .cell p { font-size:14px; color:var(--muted); }
+    .tg-banner { background:var(--white); padding:36px 32px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .free-badge { display:inline-block; background:var(--green-soft); border:1px solid var(--line); font-size:11px; font-weight:700; text-transform:uppercase; padding:4px 10px; margin-bottom:10px; }
+    .reviews-head { padding:36px 32px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:flex-end; gap:16px; }
+    .slider-arrows { display:flex; flex-shrink:0; }
+    .arrow-btn { width:44px; height:44px; border:1px solid var(--line); background:var(--white); font-size:18px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .arrow-btn + .arrow-btn { border-left:none; }
+    .arrow-btn:hover { background:var(--pink-accent); color:#fff; }
+    .reviews-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; border-bottom:1px solid var(--line); background:var(--white); }
+    .reviews-track::-webkit-scrollbar { display:none; }
+    .review-card { flex:0 0 33.333%; scroll-snap-align:start; padding:28px; border-right:1px solid var(--line); display:flex; flex-direction:column; justify-content:space-between; }
+    .review-card p { font-size:14px; }
+    .review-author { font-weight:700; font-size:13px; color:var(--pink-dark); margin-top:16px; }
+    .format-photo { width:100%; height:220px; background:var(--bg); margin-bottom:18px; overflow:hidden; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); }
+    .format-photo img { width:100%; height:100%; object-fit:cover; }
+    .price-val { font-size:24px; font-weight:800; margin:8px 0 14px; color:var(--green-accent); }
+    .price-list { list-style:none; margin-bottom:22px; }
+    .price-list li { font-size:14px; color:var(--muted); padding:7px 0; border-bottom:1px solid #ececec; }
+    .faq-list { background:var(--white); }
+    details { border-bottom:1px solid var(--line); padding:20px 32px; }
+    summary { font-weight:700; cursor:pointer; font-size:15px; list-style:none; }
+    details p { margin-top:10px; font-size:14px; color:var(--muted); }
+    .cta-box { padding:48px 28px; text-align:center; border-bottom:1px solid var(--line); }
+    footer { text-align:center; padding:24px 18px; font-size:12px; color:var(--muted); }
+    @media (max-width:900px) { .nav-links { display:none; } .bento-3 { grid-template-columns:repeat(2,1fr); } .bento-3 > .cell:nth-child(3n) { border-right:1px solid var(--line); } .bento-3 > .cell:nth-child(2n) { border-right:none; } .review-card { flex:0 0 50%; } }
+    @media (max-width:680px) { .page-frame { border-left:none; border-right:none; } .nav { padding:0 16px; } .hero { grid-template-columns:1fr; } .hero-left { padding:28px 18px; border-right:none; border-bottom:1px solid var(--line); } .hero-photo { min-height:320px; } .sec-head, .reviews-head { padding:28px 18px 20px; } .bento-3, .bento-2 { grid-template-columns:1fr; } .bento-3 > .cell, .bento-2 > .cell { border-right:none !important; padding:22px 18px; } .tg-banner { flex-direction:column; align-items:flex-start; padding:24px 18px; } .tg-banner .btn { width:100%; } .review-card { flex:0 0 100%; border-right:none; padding:22px 18px; } details { padding:18px; } }
+  </style>
+</head>
+<body>
+<div class="page-frame">
+  <header>
+    <div class="nav">
+      <a href="#" class="logo">БИО <span>ТЮША</span></a>
+      <nav class="nav-links">
+        <a href="#about">обо мне</a>
+        <a href="#lessons">занятия</a>
+        <a href="#why">почему я</a>
+        <a href="#free">бесплатно</a>
+        <a href="#reviews">отзывы</a>
+        <a href="#prices">форматы</a>
+        <a href="#faq">вопросы</a>
+      </nav>
+      <a href="#apply" class="btn">записаться</a>
+    </div>
+  </header>
+
+  <div class="hero" id="about">
+    <div class="hero-left">
+      <span class="badge">репетитор по биологии • опыт 2 года</span>
+      <h1>привет, я <span>Анастасия Владиславовна</span> — твой репетитор по биологии</h1>
+      <p class="hero-subtext">со мной вы поймете и полюбите биологию<br>обретем уверенность и победим тревогу перед экзаменом</p>
+      <div class="tags">
+        <span class="tag">пробный урок бесплатно</span>
+        <span class="tag">5–9 класс</span>
+        <span class="tag">ОГЭ и ВПР</span>
+        <span class="tag">интерактивная доска</span>
+      </div>
+      <a href="#apply" class="btn">записаться на пробный урок →</a>
+    </div>
+<div class="marquee">
+    <div class="marquee-track">
+      <span>пробный урок-диагностика бесплатно • шпаргалки и разборы в ТГК @tusha_bio • ЕГЭ 80 баллов • педагог-психолог КубГУ • подготовка к ОГЭ и ВПР без стресса •</span>
+      <span>пробный урок-диагностика бесплатно • шпаргалки и разборы в ТГК @tusha_bio • ЕГЭ 80 баллов • педагог-психолог КубГУ • подготовка к ОГЭ и ВПР без стресса •</span>
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      <span>пробный урок-диагностика бесплатно • шпаргалки и разборы в ТГК @tusha_bio • ЕГЭ 80 баллов • педагог-психолог КубГУ • подготовка к ОГЭ и ВПР без стресса •</span>
+      <span>пробный урок-диагностика бесплатно • шпаргалки и разборы в ТГК @tusha_bio • ЕГЭ 80 баллов • педагог-психолог КубГУ • подготовка к ОГЭ и ВПР без стресса •</span>
+    </div>
+  </div>
+
+  <div class="quote-box">
+    <div class="quote">«не просто вызубрить параграф, а <span>понять логику биологии</span> и идти на экзамен спокойно»</div>
+  </div>
+
+  <section id="lessons">
+    <div class="sec-head">
+      <h2>что будет на занятиях</h2>
+      <p class="sub">система, которая даёт результат без слёз и выгорания</p>
+    </div>
+    <div class="bento-3">
+      <div class="cell"><span class="num">01</span><h3>индивидуальный план</h3><p>Идём строго по кодификатору ФИПИ и подстраиваем программу под уровень и цели ученика.</p></div>
+      <div class="cell"><span class="num">02</span><h3>интерактивная доска</h3><p>Занимаемся с наглядными схемами, карточками и авторскими запоминалками вместо скучных лекций.</p></div>
+      <div class="cell"><span class="num">03</span><h3>разбор ловушек</h3><p>Отрабатываем реальные задания ОГЭ и ВПР, учимся правильно оформлять вторую часть.</p></div>
+      <div class="cell"><span class="num">04</span><h3>отчёты родителям</h3><p>После занятий присылаю короткую обратную связь об успехах и пройденных темах.</p></div>
+      <div class="cell"><span class="num">05</span><h3>психологический подход</h3><p>Создаю спокойную атмосферу без страха ошибиться, помогаю справиться с тревогой и поверить в свои силы.</p></div>
+      <div class="cell"><span class="num">06</span><h3>личное кураторство</h3><p>Всегда на связи в чате между уроками: отвечаю на вопросы по школьным темам, ДЗ и поддерживаю на всём пути.</p></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="sec-head">
+      <h2>почему я</h2>
+      <p class="sub">сочетаю знание экзамена и психологический подход</p>
+    </div>
+    <div class="bento-3">
+      <div class="cell"><span class="num">причина 01</span><h3>педагог-психолог</h3><p>Учусь в КубГУ на детской практической психологии. Умею поддержать подростка и снять страх перед ошибками.</p></div>
+      <div class="cell"><span class="num">причина 02</span><h3>свежий опыт экзамена</h3><p>Сдала ЕГЭ на 80 баллов и 2 года готовлю ребят — знаю все требования ФИПИ и объясняю сложные темы на понятных примерах.</p></div>
+      <div class="cell"><span class="num">причина 03</span><h3>пробники каждый месяц</h3><p>Для сдающих ОГЭ проводим 2 полноценных пробника в месяц, чтобы отслеживать рост баллов и учиться распределять время.</p></div>
+    </div>
+  </section>
+
+  <section id="free">
+    <div class="tg-banner">
+      <div style="max-width:620px;">
+        <span class="free-badge">бесплатно</span>
+        <h2>telegram-канал «БИО ТЮША»</h2>
+        <p style="color:var(--muted); margin-top:8px; font-size:14px;">В моём канале <b>@tusha_bio</b> я бесплатно делюсь полезными файлами, конспектами по ботанике, зоологии и анатомии, а также разборами реальных заданий ОГЭ и ВПР. Забирайте и пользуйтесь!</p>
+      </div>
+      <a href="https://t.me/tusha_bio" target="_blank" rel="noopener noreferrer" class="btn btn-green">открыть канал →</a>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="reviews-head">
+      <div><h2>отзывы учеников и родителей</h2><p class="sub">результаты тех, кто уже занимается со мной</p></div>
+      <div class="slider-arrows">
+        <button type="button" class="arrow-btn" onclick="scrollReviews(-1)" aria-label="Назад">←</button>
+        <button type="button" class="arrow-btn" onclick="scrollReviews(1)" aria-label="Вперёд">→</button>
+      </div>
+    </div>
+    <div class="reviews-track" id="reviewsTrack">
+      <div class="review-card"><p>«Раньше биология казалась очень сложной, но с Анастасией Владиславовной всё стало понятно! Занятия проходят легко и интересно, в четверти вышла твёрдая пятёрка.»</p><div class="review-author">Алина, 8 класс</div></div>
+      <div class="review-card"><p>«Очень нравится формат с интерактивной доской и конспектами. Пробник ОГЭ написали уже на 4, продолжаем готовиться на 5. Спасибо за поддержку и терпение!»</p><div class="review-author">Мария, 9 класс</div></div>
+      <div class="review-card"><p>«Дочка перестала бояться отвечать у доски и полюбила биологию. Отдельное спасибо за регулярные отчёты после уроков — всегда видно, над чем работаем.»</p><div class="review-author">Елена, мама ученицы 7 класса</div></div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="sec-head">
+      <h2>форматы и стоимость</h2>
+      <p class="sub">первый пробный урок-диагностика (30 минут) — бесплатно</p>
+    </div>
+    <div class="bento-2">
+      <div class="cell">
+        <div>
+          <div class="format-photo">
+            <img src="photo2.png" alt="Индивидуальные занятия" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="photo-placeholder" style="display:none;">Место для фото <b>photo2.png</b></div>
+          </div>
+          <h3>индивидуально</h3>
+          <div class="price-val">1 100 ₽ <span style="font-size:13px; font-weight:500; color:var(--muted);">/ 60 мин</span></div>
+          <ul class="price-list">
+            <li>Только ученик и преподаватель</li>
+            <li>Персональная программа под цель</li>
+            <li>Домашние задания с проверкой</li>
+            <li>Поддержка в чате между уроками</li>
+          </ul>
+        </div>
+        <a href="https://forms.gle/irudrAWE6vEZpuS89" target="_blank" rel="noopener noreferrer" class="btn">выбрать формат</a>
+      </div>
+
+      <div class="cell">
+        <div>
+          <div class="format-photo">
+            <img src="photo3.png" alt="Занятия в мини-группах" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="photo-placeholder" style="display:none;">Место для фото <b>photo3.png</b></div>
+          </div>
+          <h3>мини-группы</h3>
+          <div class="price-val">по согласованию</div>
+          <ul class="price-list">
+            <li>3–5 учеников</li>
+            <li>Групповая активная работа</li>
+            <li>Дополнительная мотивация</li>
+          </ul>
+        </div>
+        <a href="https://forms.gle/irudrAWE6vEZpuS89" target="_blank" rel="noopener noreferrer" class="btn btn-outline">записаться в группу</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head">
+      <h2>частые вопросы</h2>
+      <p class="sub">ответы для родителей и учеников</p>
+    </div>
+    <div class="faq-list">
+      <details><summary>Как выглядит подготовка к ОГЭ?</summary><p>Мы идём строго по кодификатору ФИПИ: сначала разбираем теорию по наглядным схемам на интерактивной доске, затем сразу закрепляем её на реальных заданиях из базы экзамена и учимся оформлять вторую часть по критериям. Каждый месяц пишем 2 полноценных пробника, чтобы отслеживать прогресс.</p></details>
+      <details><summary>Что публикуется в канале?</summary><p>В моём Telegram-канале @tusha_bio регулярно выходят бесплатные шпаргалки и конспекты по всем разделам биологии, разборы самых коварных заданий и ловушек из ОГЭ и ВПР, а также полезные советы по запоминанию без зубрёжки.</p></details>
+      <details><summary>Как проходит бесплатный пробный урок?</summary><p>Он длится 30 минут онлайн. Мы знакомимся, в спокойной обстановке проверяем базовые знания без оценок и стресса, разбираем одну тему или задание и составляем план подготовки.</p></details>
+      <details><summary>Что делать, если ребёнок совсем не понимает биологию?</summary><p>Это абсолютно нормально. Мы начнём с самых основ, разберём базовые темы на понятных жизненных примерах и схемах, чтобы появился интерес и уверенность в своих силах.</p></details>
+      <details><summary>Как записаться на занятия?</summary><p>Нажмите на любую кнопку «Записаться» на сайте и заполните короткую анкету предзаписи — я напишу вам в мессенджере в течение дня, чтобы подобрать удобное время.</p></details>
+    </div>
+  </section>
+
+  <div class="cta-box" id="apply">
+    <span class="badge">места ограничены • ответ в течение дня</span>
+    <h2 style="margin-bottom:12px;">давай разберёмся с биологией вместе!</h2>
+    <p style="color:var(--muted); max-width:520px; margin:0 auto 24px; font-size:14px;">Заполните короткую анкету на бесплатный пробный онлайн-урок. Я напишу вам в мессенджере в течение дня, чтобы согласовать удобное время.</p>
+    <a href="https://forms.gle/irudrAWE6vEZpuS89" target="_blank" rel="noopener noreferrer" class="btn">заполнить анкету на пробный урок →</a>
+  </div>
+
+  <footer>БИО ТЮША • Анастасия Владиславовна • Репетитор по биологии 5–9 классы (ОГЭ и ВПР)</footer>
+</div>
+
+<script>
+  function scrollReviews(direction) {
+    const track = document.getElementById('reviewsTrack');
+    const cardWidth = track.querySelector('.review-card').offsetWidth;
+    track.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
