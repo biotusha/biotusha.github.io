@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>БИО ТЮША — Анастасия Владиславовна | Репетитор по биологии</title>
+  <title>Анастасия Владиславовна | Репетитор по биологии</title>
   <link rel="stylesheet" href="https://bunny.net|unbounded:300,400,500">
   <style>
     :root {
@@ -11,11 +11,12 @@
       --white: #ffffff;
       --pink: #e05286;
       --pink-dark: #b83264;
+      --pink-border: #f4b8ce;
       --green: #367847;
       --text: #1e1e1e;
       --muted: #555555;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; border: none !important; }
+    * { box-sizing: border-box; margin: 0; padding: 0; border: none; }
     html, body { width: 100%; max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
     body {
       font-family: 'Unbounded', sans-serif;
@@ -28,18 +29,22 @@
       background-position: center;
       background-attachment: fixed;
     }
-    h1, h2, h3, .logo, .quote, .btn { font-family: 'Montserrat', sans-serif; }
+    h1, h2, h3, .quote, .btn, .menu-toggle { font-family: 'Montserrat', sans-serif; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
     .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
+    /* Шапка и выпадающее меню слева */
     header { position: sticky; top: 0; z-index: 100; background: rgba(251, 232, 239, 0.94); backdrop-filter: blur(8px); }
-    .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 12px; }
-    .logo { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
-    .logo span { color: var(--pink); }
-    .nav-links { display: flex; gap: 16px; font-size: 11px; font-weight: 400; }
-    .nav-links a:hover { color: var(--pink); }
+    .nav { display: flex; justify-content: flex-start; align-items: center; height: 68px; position: relative; }
+    .menu-toggle { background: var(--white); color: var(--text); font-weight: 700; font-size: 15px; padding: 11px 22px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 14px rgba(224, 82, 134, 0.08); transition: 0.2s; }
+    .menu-toggle:hover { background: var(--pink); color: #fff; }
+    .nav-dropdown { display: none; flex-direction: column; gap: 14px; position: absolute; top: 64px; left: 20px; background: var(--white); padding: 24px 28px; min-width: 260px; box-shadow: 0 12px 32px rgba(30, 30, 30, 0.08); z-index: 200; }
+    .nav-dropdown.open { display: flex; }
+    .nav-dropdown a { font-size: 16px; font-weight: 500; color: var(--text); transition: 0.15s; }
+    .nav-dropdown a:hover { color: var(--pink); transform: translateX(4px); }
 
+    /* Кнопки */
     .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; background: var(--pink); color: #fff; font-weight: 700; padding: 12px 24px; cursor: pointer; font-size: 14px; transition: 0.2s; }
     .btn:hover { background: var(--pink-dark); }
     .btn-round { border-radius: 999px; padding: 14px 28px; }
@@ -48,7 +53,8 @@
     .btn-outline { background: var(--bg); color: var(--text); }
     .btn-outline:hover { background: var(--pink); color: #fff; }
 
-    .hero-wrap { padding: 40px 0; }
+    /* Первый экран */
+    .hero-wrap { padding: 36px 0 40px; }
     .hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: stretch; }
     .hero-card { background: var(--white); padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
     .about-label { font-size: 12px; font-weight: 400; color: var(--muted); margin-bottom: 14px; }
@@ -61,16 +67,19 @@
     .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
     .photo-placeholder { text-align: center; padding: 24px; font-size: 12px; color: var(--muted); }
 
-    .marquee { width: 100%; background: var(--white); padding: 14px 0; overflow: hidden; display: flex; user-select: none; }
+    /* Бегущая строка с нежно-розовой рамкой */
+    .marquee { width: 100%; background: var(--white); border-top: 2px solid var(--pink-border); border-bottom: 2px solid var(--pink-border); padding: 14px 0; overflow: hidden; display: flex; user-select: none; }
     .marquee-track { display: flex; flex-shrink: 0; min-width: 100%; animation: scroll 28s linear infinite; }
     .marquee-track span { font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; padding-right: 18px; }
     @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
+    /* Цитата */
     .quote-wrap { padding: 44px 20px 8px; }
     .quote-box { background: var(--white); padding: 34px 26px; max-width: 900px; margin: 0 auto; text-align: center; }
     .quote { font-size: clamp(20px, 3vw, 28px); font-weight: 700; line-height: 1.35; }
     .quote span { color: var(--pink); }
 
+    /* Секции и белые блоки */
     section { padding: 38px 0; }
     .sec-head { background: var(--white); padding: 24px 28px; margin-bottom: 20px; }
     h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
@@ -113,7 +122,6 @@
     footer { background: var(--white); text-align: center; padding: 24px 20px; font-size: 11px; color: var(--muted); margin-top: 28px; }
 
     @media (max-width: 900px) {
-      .nav-links { display: none; }
       .grid-3 { grid-template-columns: repeat(2, 1fr); }
       .review-card { flex: 0 0 calc(50% - 10px); }
     }
@@ -132,17 +140,17 @@
 <body>
   <header>
     <div class="container nav">
-      <a href="#" class="logo">БИО <span>ТЮША</span></a>
-      <nav class="nav-links">
-        <a href="#about">обо мне</a>
-        <a href="#lessons">занятия</a>
-        <a href="#free">бесплатно</a>
-        <a href="#why">почему я</a>
-        <a href="#reviews">отзывы</a>
-        <a href="#prices">форматы</a>
-        <a href="#faq">вопросы</a>
+      <button type="button" class="menu-toggle" onclick="toggleMenu()">☰ разделы сайта</button>
+      <nav class="nav-dropdown" id="navMenu">
+        <a href="#about" onclick="toggleMenu()">обо мне</a>
+        <a href="#lessons" onclick="toggleMenu()">что будет на занятиях</a>
+        <a href="#free" onclick="toggleMenu()">бесплатно</a>
+        <a href="#why" onclick="toggleMenu()">почему я</a>
+        <a href="#reviews" onclick="toggleMenu()">отзывы</a>
+        <a href="#prices" onclick="toggleMenu()">форматы и цены</a>
+        <a href="#faq" onclick="toggleMenu()">частые вопросы</a>
+        <a href="#apply" onclick="toggleMenu()">оставить заявку</a>
       </nav>
-      <a href="#apply" class="btn">записаться</a>
     </div>
   </header>
 
@@ -161,7 +169,7 @@
         <a href="#apply" class="btn btn-round">оставить заявку →</a>
       </div>
       <div class="hero-photo">
-        <img src="photo1.png" alt="Анастасия Владиславовна — БИО ТЮША" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <img src="photo1.png" alt="Анастасия Владиславовна" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <div class="photo-placeholder" style="display:none;">Место для фото <b>photo1.png</b></div>
       </div>
     </div>
@@ -320,9 +328,12 @@
     </div>
   </section>
 
-  <footer><div class="container">БИО ТЮША • Анастасия Владиславовна • Репетитор по биологии 5–9 классы (ОГЭ и ВПР)</div></footer>
+  <footer><div class="container">Анастасия Владиславовна • Репетитор по биологии 5–9 классы (ОГЭ и ВПР)</div></footer>
 
   <script>
+    function toggleMenu() {
+      document.getElementById('navMenu').classList.toggle('open');
+    }
     function scrollReviews(direction) {
       const track = document.getElementById('reviewsTrack');
       const cardWidth = track.querySelector('.review-card').offsetWidth + 20;
