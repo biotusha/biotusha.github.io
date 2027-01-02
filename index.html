@@ -3,148 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> Анастасия Владиславовна - репетитор по биологии</title>
-    <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
- <link rel="stylesheet" href="https://bunny.net|unbounded:300,400,500&display=swap">
+  <title>БИО ТЮША — Анастасия Владиславовна | Репетитор по биологии</title>
+  <link rel="stylesheet" href="https://bunny.net|unbounded:300,400,500">
   <style>
-        :root { --bg:#fbe8ef; --white:#ffffff; --pink:#e05286; --pink-dark:#b83264; --green:#367847; --line:transparent; --muted:#4a4a4a; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    html, body { width:100%; max-width:100%; overflow-x:hidden; scroll-behavior:smooth; }
+    :root {
+      --bg: #fbe8ef;
+      --white: #ffffff;
+      --pink: #e05286;
+      --pink-dark: #b83264;
+      --green: #367847;
+      --text: #1e1e1e;
+      --muted: #555555;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; border: none !important; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
     body {
-      font-family:'Unbounded',sans-serif; font-weight:300; color:var(--line); line-height:1.6;
-      background-color:var(--bg);
-      background-image:linear-gradient(rgba(251,232,239,0.82),rgba(251,232,239,0.82)),url('bg.png');
-      background-size:cover; background-position:center; background-attachment:fixed;
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.6;
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(251, 232, 239, 0.82), rgba(251, 232, 239, 0.82)), url('bg.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
-    h1, h2, h3, .logo, .quote, .btn { font-family:'Montserrat',sans-serif; }
-    a { color:inherit; text-decoration:none; }
-    img { max-width:100%; display:block; }
-    .container { width:100%; max-width:1100px; margin:0 auto; padding:0 20px; }
+    h1, h2, h3, .logo, .quote, .btn { font-family: 'Montserrat', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-    /* Шапка */
-    header { position:sticky; top:0; z-index:100; background:rgba(251,232,239,0.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-    .nav { display:flex; justify-content:space-between; align-items:center; height:68px; gap:12px; }
-    .logo { font-weight:800; font-size:19px; letter-spacing:-0.02em; white-space:nowrap; }
-    .logo span { color:var(--pink); }
-    .nav-links { display:flex; gap:16px; font-size:11px; font-weight:400; }
-    .nav-links a:hover { color:var(--pink); }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(251, 232, 239, 0.94); backdrop-filter: blur(8px); }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 12px; }
+    .logo { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+    .logo span { color: var(--pink); }
+    .nav-links { display: flex; gap: 16px; font-size: 11px; font-weight: 400; }
+    .nav-links a:hover { color: var(--pink); }
 
-    /* Кнопки */
-    .btn { display:inline-flex; align-items:center; justify-content:center; text-align:center; background:var(--pink); color:#fff; font-weight:700; padding:12px 24px; border:1px solid var(--line); cursor:pointer; font-size:14px; transition:0.2s; }
-    .btn:hover { background:var(--line); color:#fff; }
-    .btn-round { border-radius:999px; padding:14px 28px; }
-    .btn-black { background:var(--line); color:#fff; }
-    .btn-black:hover { background:var(--pink); }
-    .btn-outline { background:var(--white); color:var(--line); }
-    .btn-outline:hover { background:var(--pink); color:#fff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; background: var(--pink); color: #fff; font-weight: 700; padding: 12px 24px; cursor: pointer; font-size: 14px; transition: 0.2s; }
+    .btn:hover { background: var(--pink-dark); }
+    .btn-round { border-radius: 999px; padding: 14px 28px; }
+    .btn-black { background: var(--text); color: #fff; }
+    .btn-black:hover { background: var(--pink); }
+    .btn-outline { background: var(--bg); color: var(--text); }
+    .btn-outline:hover { background: var(--pink); color: #fff; }
 
-    /* 1. Первый экран (обо мне) */
-    .hero-wrap { padding:44px 0 40px; }
-    .hero { display:grid; grid-template-columns:1.25fr 0.75fr; gap:24px; align-items:stretch; }
-    .hero-card { background:var(--white); border:1px solid var(--line); padding:38px 34px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
-    .about-label { font-size:12px; font-weight:400; color:var(--muted); margin-bottom:14px; }
-    h1 { font-size:clamp(26px,4vw,42px); font-weight:800; line-height:1.15; letter-spacing:-0.02em; margin-bottom:16px; }
-    h1 span { color:var(--pink); }
-    .hero-subtext { font-size:13px; color:var(--muted); margin-bottom:24px; max-width:500px; }
-    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; }
-    .tag { background:var(--white); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:11px; font-weight:400; }
-    .hero-photo { background:var(--white); border:1px solid var(--line); min-height:360px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-    .hero-photo img { width:100%; height:100%; object-fit:cover; }
-    .photo-placeholder { text-align:center; padding:24px; font-size:12px; color:var(--muted); }
+    .hero-wrap { padding: 40px 0; }
+    .hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: stretch; }
+    .hero-card { background: var(--white); padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .about-label { font-size: 12px; font-weight: 400; color: var(--muted); margin-bottom: 14px; }
+    h1 { font-size: clamp(26px, 4vw, 42px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+    h1 span { color: var(--pink); }
+    .hero-subtext { font-size: 13px; color: var(--muted); margin-bottom: 24px; max-width: 500px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .tag { background: var(--bg); border-radius: 999px; padding: 7px 15px; font-size: 11px; font-weight: 400; }
+    .hero-photo { background: var(--white); min-height: 360px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-placeholder { text-align: center; padding: 24px; font-size: 12px; color: var(--muted); }
 
-    /* Бегущая строка строго под первым блоком */
-   <div class="marquee">
-    <div class="marquee-track">
-      <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
-      <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
-      <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
-    </div>
-    <div class="marquee-track" aria-hidden="true">
-      <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
-      <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
-      <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
-    </div>
-      <div class="marquee-track" aria-hidden="true">
-      <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
-      <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
-      <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
-    </div>
-  </div>
+    .marquee { width: 100%; background: var(--white); padding: 14px 0; overflow: hidden; display: flex; user-select: none; }
+    .marquee-track { display: flex; flex-shrink: 0; min-width: 100%; animation: scroll 28s linear infinite; }
+    .marquee-track span { font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; padding-right: 18px; }
+    @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-    /* Цитата */
-    .quote-wrap { padding:44px 20px 8px; }
-    .quote-box { background:var(--white); border:1px solid var(--line); padding:32px 24px; max-width:900px; margin:0 auto; text-align:center; }
-    .quote { font-size:clamp(20px,3vw,28px); font-weight:700; line-height:1.35; }
-    .quote span { color:var(--pink); }
+    .quote-wrap { padding: 44px 20px 8px; }
+    .quote-box { background: var(--white); padding: 34px 26px; max-width: 900px; margin: 0 auto; text-align: center; }
+    .quote { font-size: clamp(20px, 3vw, 28px); font-weight: 700; line-height: 1.35; }
+    .quote span { color: var(--pink); }
 
-    /* Секции и белые блоки */
-    section { padding:40px 0; }
-    .sec-head { background:var(--white); border:1px solid var(--line); padding:24px 28px; margin-bottom:20px; }
-    h2 { font-size:clamp(24px,3.2vw,34px); font-weight:800; letter-spacing:-0.02em; margin-bottom:6px; }
-    .sub { color:var(--muted); font-size:13px; }
-    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
-    .card { background:var(--white); border:1px solid var(--line); padding:26px; }
-    .num { font-size:11px; font-weight:500; background:var(--bg); border:1px solid var(--line); display:inline-block; padding:4px 10px; margin-bottom:14px; }
-    .card h3 { font-size:18px; font-weight:700; margin-bottom:8px; }
-    .card p { font-size:13px; color:var(--muted); }
+    section { padding: 38px 0; }
+    .sec-head { background: var(--white); padding: 24px 28px; margin-bottom: 20px; }
+    h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 13px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card { background: var(--white); padding: 26px; }
+    .num { font-size: 11px; font-weight: 500; background: var(--bg); display: inline-block; padding: 4px 10px; margin-bottom: 14px; }
+    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 13px; color: var(--muted); }
 
-    /* ТГК с верхней этикеткой */
-    .tg-tab { display:inline-block; background:var(--white); border:1px solid var(--line); border-bottom:none; padding:6px 16px; font-size:12px; position:relative; z-index:2; margin-bottom:-1px; }
-    .tg-banner { background:var(--white); border:1px solid var(--line); padding:34px; display:flex; align-items:flex-end; justify-content:space-between; gap:24px; }
+    .tg-tab { display: inline-block; background: var(--white); padding: 7px 18px; font-size: 12px; }
+    .tg-banner { background: var(--white); padding: 34px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 
-    /* Узкая плашка-полоса с кнопкой */
-    .strip-banner { background:var(--white); border:1px solid var(--line); padding:20px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:20px; }
-    .strip-banner p { font-size:13px; }
+    .strip-banner { background: var(--white); padding: 22px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 20px; }
+    .strip-banner p { font-size: 13px; }
 
-    /* Отзывы со стрелками */
-    .reviews-head { background:var(--white); border:1px solid var(--line); padding:24px 28px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
-    .slider-arrows { display:flex; gap:8px; flex-shrink:0; }
-    .arrow-btn { width:44px; height:44px; border:1px solid var(--line); background:var(--white); font-size:18px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; }
-    .arrow-btn:hover { background:var(--pink); color:#fff; }
-    .reviews-track { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; }
-    .reviews-track::-webkit-scrollbar { display:none; }
-    .review-card { flex:0 0 calc(33.333% - 14px); scroll-snap-align:start; background:var(--white); border:1px solid var(--line); padding:26px; display:flex; flex-direction:column; justify-content:space-between; }
-    .review-card p { font-size:13px; }
-    .review-author { font-weight:500; font-size:12px; color:var(--pink-dark); margin-top:16px; }
+    .reviews-head { background: var(--white); padding: 24px 28px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .slider-arrows { display: flex; gap: 8px; flex-shrink: 0; }
+    .arrow-btn { width: 44px; height: 44px; background: var(--white); color: var(--text); font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .arrow-btn:hover { background: var(--pink); color: #fff; }
+    .reviews-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+    .reviews-track::-webkit-scrollbar { display: none; }
+    .review-card { flex: 0 0 calc(33.333% - 14px); scroll-snap-align: start; background: var(--white); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .review-card p { font-size: 13px; }
+    .review-author { font-weight: 500; font-size: 12px; color: var(--pink-dark); margin-top: 16px; }
 
-    /* Форматы и стоимость */
-    .price-card { display:flex; flex-direction:column; justify-content:space-between; }
-    .format-photo { width:100%; height:220px; background:var(--bg); margin-bottom:18px; overflow:hidden; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); }
-    .format-photo img { width:100%; height:100%; object-fit:cover; }
-    .price-val { font-size:22px; font-weight:700; margin:8px 0 14px; color:var(--green); font-family:'Montserrat',sans-serif; }
-    .price-list { list-style:none; margin-bottom:22px; }
-    .price-list li { font-size:13px; color:var(--muted); padding:7px 0; border-bottom:1px solid #ececec; }
+    .price-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .format-photo { width: 100%; height: 220px; background: var(--bg); margin-bottom: 18px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .format-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .price-val { font-size: 22px; font-weight: 700; margin: 8px 0 14px; color: var(--green); font-family: 'Montserrat', sans-serif; }
+    .price-list { list-style: none; margin-bottom: 22px; }
+    .price-list li { font-size: 13px; color: var(--muted); padding: 7px 0; }
 
-    /* Частые вопросы */
-    details { background:var(--white); border:1px solid var(--line); padding:18px 24px; margin-bottom:12px; }
-    summary { font-weight:500; cursor:pointer; font-size:14px; list-style:none; }
-    details p { margin-top:10px; font-size:13px; color:var(--muted); }
+    details { background: var(--white); padding: 18px 24px; margin-bottom: 12px; }
+    summary { font-weight: 500; cursor: pointer; font-size: 14px; list-style: none; }
+    details p { margin-top: 10px; font-size: 13px; color: var(--muted); }
 
-    /* Записаться */
-    .cta-box { background:var(--white); border:1px solid var(--line); padding:44px 28px; text-align:center; max-width:760px; margin:0 auto; }
-    footer { background:var(--white); text-align:center; padding:24px 20px; font-size:11px; color:var(--muted); border-top:1px solid var(--line); margin-top:28px; }
+    .cta-box { background: var(--white); padding: 44px 28px; text-align: center; max-width: 760px; margin: 0 auto; }
+    footer { background: var(--white); text-align: center; padding: 24px 20px; font-size: 11px; color: var(--muted); margin-top: 28px; }
 
-    @media (max-width:900px) {
-      .nav-links { display:none; }
-      .grid-3 { grid-template-columns:repeat(2,1fr); }
-      .review-card { flex:0 0 calc(50% - 10px); }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .review-card { flex: 0 0 calc(50% - 10px); }
     }
-    @media (max-width:680px) {
-      .hero { grid-template-columns:1fr; gap:20px; }
-      .hero-card { padding:26px 20px; }
-      .hero-photo { min-height:300px; }
-      .grid-3, .grid-2 { grid-template-columns:1fr; }
-      .tg-banner, .strip-banner { flex-direction:column; align-items:flex-start; padding:24px 20px; }
-      .tg-banner .btn, .strip-banner .btn { width:100%; }
-      .review-card { flex:0 0 100%; }
-      details { padding:16px 18px; }
+    @media (max-width: 680px) {
+      .hero { grid-template-columns: 1fr; gap: 20px; }
+      .hero-card { padding: 26px 20px; }
+      .hero-photo { min-height: 300px; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .tg-banner, .strip-banner { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
+      .tg-banner .btn, .strip-banner .btn { width: 100%; }
+      .review-card { flex: 0 0 100%; }
+      details { padding: 16px 18px; }
     }
   </style>
 </head>
 <body>
-
   <header>
     <div class="container nav">
       <a href="#" class="logo">БИО <span>ТЮША</span></a>
@@ -165,16 +150,15 @@
     <div class="container hero">
       <div class="hero-card">
         <div class="about-label">обо мне</div>
-        <h1>здравствуй, я <span>Анастасия Владиславовна</span> — ваш репетитор по биологии</h1>
-        <p class="hero-subtext">успешные кейсы с результатами<br>обретем уверенность и победим тревогу перед экзаменом</p>
+        <h1>привет, я <span>Анастасия Владиславовна</span> — твой репетитор по биологии</h1>
+        <p class="hero-subtext">со мной вы поймете и полюбите биологию<br>обретем уверенность и победим тревогу перед экзаменом</p>
         <div class="tags">
           <span class="tag">пробный урок бесплатно</span>
           <span class="tag">5–9 класс</span>
           <span class="tag">ОГЭ и ВПР</span>
           <span class="tag">интерактивная доска</span>
-            <span class="tag">психологический подход</span>
         </div>
-        <a href="#apply" class="btn btn-round">оставить заявку→</a>
+        <a href="#apply" class="btn btn-round">оставить заявку →</a>
       </div>
       <div class="hero-photo">
         <img src="photo1.png" alt="Анастасия Владиславовна — БИО ТЮША" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -187,8 +171,10 @@
     <div class="marquee-track">
       <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
       <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
+      <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
     </div>
     <div class="marquee-track" aria-hidden="true">
+      <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
       <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
       <span>ПРОБНЫЙ УРОК БЕСПЛАТНО • РАЗБОРЫ И ШПАРГАЛКИ В ТГК • ПЕДАГОГ-ПСИХОЛОГ КУБГУ • ОГЭ БЕЗ СТРЕССА •</span>
     </div>
@@ -200,55 +186,55 @@
     </div>
   </div>
 
-  <div id="lessons" style="padding:40px 0;">
+  <section id="lessons">
     <div class="container">
       <div class="sec-head">
         <h2>что будет на занятиях</h2>
         <p class="sub">система, которая даёт результат без слёз и выгорания</p>
       </div>
       <div class="grid-3">
-        <div class="card"><span class="num">01</span><h3>индивидуальный план</h3><p>Идём строго по кодификатору ФИПИ и подстраиваем программу под уровень и цели ученика</p></div>
-        <div class="card"><span class="num">02</span><h3>интерактивная доска</h3><p>Занимаемся с наглядными схемами, карточками и авторскими запоминалками вместо скучных лекций</p></div>
-        <div class="card"><span class="num">03</span><h3>разбор ловушек</h3><p>Отрабатываем реальные задания ОГЭ и ВПР, учимся правильно оформлять вторую часть</p></div>
-        <div class="card"><span class="num">04</span><h3>отчёты родителям</h3><p>После занятий присылаю короткую обратную связь об успехах и пройденных темах</p></div>
-        <div class="card"><span class="num">05</span><h3>психологический подход</h3><p>Создаю спокойную атмосферу без страха ошибиться, помогаю справиться с тревогой и поверить в свои силы</p></div>
-        <div class="card"><span class="num">06</span><h3>личное кураторство</h3><p>Всегда на связи в чате между уроками: отвечаю на вопросы по школьным темам, ДЗ и поддерживаю на всём пути</p></div>
+        <div class="card"><span class="num">01</span><h3>индивидуальный план</h3><p>Идём строго по кодификатору ФИПИ и подстраиваем программу под уровень и цели ученика.</p></div>
+        <div class="card"><span class="num">02</span><h3>интерактивная доска</h3><p>Занимаемся с наглядными схемами, карточками и авторскими запоминалками вместо скучных лекций.</p></div>
+        <div class="card"><span class="num">03</span><h3>разбор ловушек</h3><p>Отрабатываем реальные задания ОГЭ и ВПР, учимся правильно оформлять вторую часть.</p></div>
+        <div class="card"><span class="num">04</span><h3>отчёты родителям</h3><p>После занятий присылаю короткую обратную связь об успехах и пройденных темах.</p></div>
+        <div class="card"><span class="num">05</span><h3>психологический подход</h3><p>Создаю спокойную атмосферу без страха ошибиться, помогаю справиться с тревогой и поверить в свои силы.</p></div>
+        <div class="card"><span class="num">06</span><h3>личное кураторство</h3><p>Всегда на связи в чате между уроками: отвечаю на вопросы по школьным темам, ДЗ и поддерживаю на всём пути.</p></div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="free" style="padding:10px 0 40px;">
+  <section id="free" style="padding-top: 10px;">
     <div class="container">
       <div class="tg-tab">tusha bio</div>
       <div class="tg-banner">
-        <div style="max-width:620px;">
-          <h2 style="margin-bottom:12px;">разборы, шпаргалки и полезности, просто так</h2>
-          <p style="color:var(--muted); font-size:13px;">В канале <b>@tusha_bio</b> я бесплатно публикую конспекты по ботанике, зоологии и анатомии, а также разборы заданий ОГЭ и ВПР. Можно зайти, сохранить нужное и пользоваться без оплаты и без записи на занятия.</p>
+        <div style="max-width: 620px;">
+          <h2 style="margin-bottom: 12px;">разборы, шпаргалки и полезности, просто так</h2>
+          <p style="color: var(--muted); font-size: 13px;">В канале <b>@tusha_bio</b> я бесплатно публикую конспекты по ботанике, зоологии и анатомии, а также разборы заданий ОГЭ и ВПР. Можно зайти, сохранить нужное и пользоваться без оплаты и без записи на занятия.</p>
         </div>
         <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn btn-black">открыть канал →</a>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="why" style="padding:40px 0;">
+  <section id="why">
     <div class="container">
       <div class="sec-head">
-        <h2>почему тебе нужно записаться ко мне?</h2>
+        <h2>почему тебе нужно записаться ко мне</h2>
         <p class="sub">сочетаю знание экзамена и психологический подход</p>
       </div>
       <div class="grid-3">
-        <div class="card"><span class="num">причина 01</span><h3>педагог-психолог</h3><p>Учусь в КубГУна детского педагога-психолога. Умею поддержать подростка и снять страх перед ошибками.</p></div>
+        <div class="card"><span class="num">причина 01</span><h3>педагог-психолог</h3><p>Учусь в КубГУ на детской практической психологии. Умею поддержать подростка и снять страх перед ошибками.</p></div>
         <div class="card"><span class="num">причина 02</span><h3>свежий опыт экзамена</h3><p>Сдала ЕГЭ на 80 баллов и 2 года готовлю ребят — знаю все требования ФИПИ и объясняю сложные темы на понятных примерах.</p></div>
         <div class="card"><span class="num">причина 03</span><h3>пробники каждый месяц</h3><p>Для сдающих ОГЭ проводим 2 полноценных пробника в месяц, чтобы отслеживать рост баллов и учиться распределять время.</p></div>
       </div>
       <div class="strip-banner">
-        <p>не надо «ещё чуть-чуть подготовиться», можно начать уже сегодня</p>
-        <a href="#apply" class="btn btn-black">хочу на занятие к вам →</a>
+        <p>не надо «ещё чуть-чуть подготовиться», можно начать уже на этой неделе</p>
+        <a href="#apply" class="btn btn-black">хочу на занятие →</a>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="reviews" style="padding:40px 0;">
+  <section id="reviews">
     <div class="container">
       <div class="reviews-head">
         <div><h2>отзывы учеников и родителей</h2><p class="sub">результаты тех, кто уже занимается со мной</p></div>
@@ -263,13 +249,13 @@
         <div class="review-card"><p>«Дочка перестала бояться отвечать у доски и полюбила биологию. Отдельное спасибо за регулярные отчёты после уроков — всегда видно, над чем работаем.»</p><div class="review-author">Елена, мама ученицы 7 класса</div></div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="prices" style="padding:40px 0;">
+  <section id="prices">
     <div class="container">
       <div class="sec-head">
         <h2>форматы и стоимость</h2>
-        <p class="sub">первый пробный урок-диагностика (15-20 минут) — бесплатно</p>
+        <p class="sub">первый пробный урок-диагностика (30 минут) — бесплатно</p>
       </div>
       <div class="grid-2">
         <div class="card price-card">
@@ -279,12 +265,12 @@
               <div class="photo-placeholder" style="display:none;">Место для фото <b>photo2.png</b></div>
             </div>
             <h3>индивидуально</h3>
-            <div class="price-val">1 100 ₽ <span style="font-size:12px; font-weight:400; color:var(--muted);">/ 60 мин</span></div>
+            <div class="price-val">1 100 ₽ <span style="font-size: 12px; font-weight: 400; color: var(--muted);">/ 60 мин</span></div>
             <ul class="price-list">
-              <li>только ученик и преподаватель</li>
-              <li>персональная программа под цель</li>
-              <li>домашние задания с проверкой</li>
-              <li>личное кураторство</li>
+              <li>Только ученик и преподаватель</li>
+              <li>Персональная программа под цель</li>
+              <li>Домашние задания с проверкой</li>
+              <li>Поддержка в чате между уроками</li>
             </ul>
           </div>
           <a href="https://forms.gle" target="_blank" rel="noopener noreferrer" class="btn">выбрать формат</a>
@@ -293,46 +279,46 @@
         <div class="card price-card">
           <div>
             <div class="format-photo">
-              <img src="photo3.png" alt="занятия в мини-группах" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <img src="photo3.png" alt="Занятия в мини-группах" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
               <div class="photo-placeholder" style="display:none;">Место для фото <b>photo3.png</b></div>
             </div>
             <h3>мини-группы</h3>
             <div class="price-val">по согласованию</div>
             <ul class="price-list">
               <li>3–5 учеников</li>
-              <li>групповая активная работа</li>
-              <li>дополнительная мотивация</li>
+              <li>Групповая активная работа</li>
+              <li>Дополнительная мотивация</li>
             </ul>
           </div>
-          <a href="https://forms.gle" target="_blank" rel="noopener noreferrer" class="btn btn-outline">записаться в успешную группу</a>
+          <a href="https://forms.gle" target="_blank" rel="noopener noreferrer" class="btn btn-outline">записаться в группу</a>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="faq" style="padding:40px 0;">
+  <section id="faq">
     <div class="container">
       <div class="sec-head">
         <h2>частые вопросы</h2>
         <p class="sub">ответы для родителей и учеников</p>
       </div>
-      <details><summary>как выглядит подготовка к ОГЭ?</summary><p>Мы идём строго по кодификатору ФИПИ: сначала разбираем теорию по наглядным схемам на интерактивной доске, затем сразу закрепляем её на реальных заданиях из базы экзамена и учимся оформлять вторую часть по критериям. Каждый месяц пишем 2 полноценных пробника, чтобы отслеживать прогресс.</p></details>
-      <details><summary>что публикуется в канале?</summary><p>В моём Telegram-канале @tusha_bio регулярно выходят бесплатные шпаргалки и конспекты по всем разделам биологии, разборы самых коварных заданий и ловушек из ОГЭ и ВПР, а также полезные советы по запоминанию без зубрёжки.</p></details>
-      <details><summary>как проходит бесплатный пробный урок?</summary><p>Он длится 30 минут онлайн. Мы знакомимся, в спокойной обстановке проверяем базовые знания без оценок и стресса, разбираем одну тему или задание и составляем план подготовки.</p></details>
-      <details><summary>что делать, если ребёнок совсем не понимает биологию?</summary><p>Это абсолютно нормально. Мы начнём с самых основ, разберём базовые темы на понятных жизненных примерах и схемах, чтобы появился интерес и уверенность в своих силах.</p></details>
-      <details><summary>как записаться на занятия?</summary><p>Нажмите на любую кнопку «Записаться» на сайте и заполните короткую анкету предзаписи — я напишу вам в мессенджере в течение дня, чтобы подобрать удобное время.</p></details>
+      <details><summary>Как выглядит подготовка к ОГЭ?</summary><p>Мы идём строго по кодификатору ФИПИ: сначала разбираем теорию по наглядным схемам на интерактивной доске, затем сразу закрепляем её на реальных заданиях из базы экзамена и учимся оформлять вторую часть по критериям. Каждый месяц пишем 2 полноценных пробника, чтобы отслеживать прогресс.</p></details>
+      <details><summary>Что публикуется в канале?</summary><p>В моём Telegram-канале @tusha_bio регулярно выходят бесплатные шпаргалки и конспекты по всем разделам биологии, разборы самых коварных заданий и ловушек из ОГЭ и ВПР, а также полезные советы по запоминанию без зубрёжки.</p></details>
+      <details><summary>Как проходит бесплатный пробный урок?</summary><p>Он длится 30 минут онлайн. Мы знакомимся, в спокойной обстановке проверяем базовые знания без оценок и стресса, разбираем одну тему или задание и составляем план подготовки.</p></details>
+      <details><summary>Что делать, если ребёнок совсем не понимает биологию?</summary><p>Это абсолютно нормально. Мы начнём с самых основ, разберём базовые темы на понятных жизненных примерах и схемах, чтобы появился интерес и уверенность в своих силах.</p></details>
+      <details><summary>Как записаться на занятия?</summary><p>Нажмите на любую кнопку «Записаться» на сайте и заполните короткую анкету предзаписи — я напишу вам в мессенджере в течение дня, чтобы подобрать удобное время.</p></details>
     </div>
-  </div>
+  </section>
 
-  <div id="apply" style="padding:10px 0 40px;">
+  <section id="apply" style="padding-top: 10px;">
     <div class="container">
       <div class="cta-box">
-        <h2 style="margin-bottom:12px;">давай разберёмся с биологией вместе!</h2>
-        <p style="color:var(--muted); max-width:520px; margin:0 auto 24px; font-size:13px;">Заполните короткую анкету на бесплатный пробный онлайн-урок. Я напишу вам в мессенджере в течение дня, чтобы согласовать удобное время.</p>
+        <h2 style="margin-bottom: 12px;">давай разберёмся с биологией вместе!</h2>
+        <p style="color: var(--muted); max-width: 520px; margin: 0 auto 24px; font-size: 13px;">Заполните короткую анкету на бесплатный пробный онлайн-урок. Я напишу вам в мессенджере в течение дня, чтобы согласовать удобное время.</p>
         <a href="https://forms.gle" target="_blank" rel="noopener noreferrer" class="btn btn-round">оставить заявку →</a>
       </div>
     </div>
-  </div>
+  </section>
 
   <footer><div class="container">БИО ТЮША • Анастасия Владиславовна • Репетитор по биологии 5–9 классы (ОГЭ и ВПР)</div></footer>
 
@@ -343,5 +329,6 @@
       track.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
     }
   </script>
+
 </body>
 </html>
