@@ -34,27 +34,41 @@
     img { max-width: 100%; display: block; }
     .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-    /* Шапка: маленький квадрат меню справа без слов */
-    header { position: sticky; top: 0; z-index: 100; background: rgba(251, 232, 239, 0.94); backdrop-filter: blur(8px); }
-    .nav { display: flex; justify-content: flex-end; align-items: center; height: 68px; position: relative; }
-    .menu-toggle { width: 46px; height: 46px; background: var(--white); color: var(--text); font-weight: 700; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(224, 82, 134, 0.08); transition: 0.2s; }
+    /* Фиксированный квадрат меню справа (всегда на экране) */
+    .floating-nav { position: fixed; top: 18px; right: 20px; z-index: 999; display: flex; flex-direction: column; align-items: flex-end; }
+    .menu-toggle { width: 48px; height: 48px; background: var(--white); color: var(--text); font-weight: 700; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(30, 30, 30, 0.12); transition: 0.2s; }
     .menu-toggle:hover { background: var(--pink); color: #fff; }
-    .nav-dropdown { display: none; flex-direction: column; gap: 14px; position: absolute; top: 64px; right: 20px; background: var(--white); padding: 24px 28px; min-width: 260px; box-shadow: 0 12px 32px rgba(30, 30, 30, 0.08); z-index: 200; text-align: left; }
+    .nav-dropdown { display: none; flex-direction: column; gap: 6px; margin-top: 10px; background: var(--white); padding: 14px; min-width: 270px; box-shadow: 0 12px 32px rgba(30, 30, 30, 0.12); text-align: left; }
     .nav-dropdown.open { display: flex; }
-    .nav-dropdown a { font-size: 15px; font-weight: 500; color: var(--text); transition: 0.15s; }
-    .nav-dropdown a:hover { color: var(--pink); transform: translateX(4px); }
+    .nav-dropdown a { font-size: 14px; font-weight: 500; color: var(--text); padding: 10px 14px; border: 1px solid transparent; transition: 0.15s; display: block; }
+    .nav-dropdown a:hover { background: var(--bg); color: var(--pink-dark); border: 1px solid var(--text); }
+
+    /* Анимация пульсации и подсветки кнопок */
+    @keyframes pulsePink {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(224, 82, 134, 0.65); }
+      70% { transform: scale(1.03); box-shadow: 0 0 0 14px rgba(224, 82, 134, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(224, 82, 134, 0); }
+    }
+    @keyframes pulseDark {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(30, 30, 30, 0.55); }
+      70% { transform: scale(1.03); box-shadow: 0 0 0 14px rgba(30, 30, 30, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(30, 30, 30, 0); }
+    }
+    .pulse-pink { animation: pulsePink 2.2s infinite; }
+    .pulse-dark { animation: pulseDark 2.2s infinite; }
 
     /* Кнопки */
     .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; background: var(--pink); color: #fff; font-weight: 700; padding: 12px 24px; cursor: pointer; font-size: 14px; transition: 0.2s; }
     .btn:hover { background: var(--pink-dark); }
-    .btn-round { border-radius: 999px; padding: 14px 28px; }
+    .btn-round { border-radius: 999px; padding: 15px 32px; }
     .btn-black { background: var(--text); color: #fff; }
     .btn-black:hover { background: var(--pink); }
+    .btn-wide { min-width: 260px; padding: 15px 34px; }
     .btn-outline { background: var(--bg); color: var(--text); }
     .btn-outline:hover { background: var(--pink); color: #fff; }
 
     /* Первый экран */
-    .hero-wrap { padding: 28px 0 40px; }
+    .hero-wrap { padding: 44px 0 40px; }
     .hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: stretch; }
     .hero-card { background: var(--white); padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
     .about-label { font-size: 12px; font-weight: 400; color: var(--muted); margin-bottom: 14px; }
@@ -104,8 +118,8 @@
     .review-card p { font-size: 13px; }
     .review-author { font-weight: 500; font-size: 12px; color: var(--pink-dark); margin-top: 16px; }
 
-    /* ТГК без этикетки */
-    .tg-banner { background: var(--white); padding: 34px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    /* ТГК */
+    .tg-banner { background: var(--white); padding: 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
     .strip-banner { background: var(--white); padding: 22px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 20px; }
     .strip-banner p { font-size: 13px; }
@@ -133,32 +147,20 @@
       .hero-card { padding: 26px 20px; }
       .hero-photo { min-height: 300px; }
       .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .lesson-slide { flex: 0 0 100%; min-height: 220px; }
-      .lesson-slide img { height: 220px; }
-      .tg-banner, .strip-banner { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
-      .tg-banner .btn, .strip-banner .btn { width: 100%; }
-      .review-card { flex: 0 0 100%; }
-      details { padding: 16px 18px; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="container nav">
-      <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Меню">☰</button>
-      <nav class="nav-dropdown" id="navMenu">
-        <a href="#about" onclick="toggleMenu()">обо мне</a>
-        <a href="#lessons" onclick="toggleMenu()">что будет на занятиях</a>
-        <a href="#design" onclick="toggleMenu()">оформление занятий</a>
-        <a href="#free" onclick="toggleMenu()">бесплатно</a>
-        <a href="#why" onclick="toggleMenu()">почему я</a>
-        <a href="#reviews" onclick="toggleMenu()">отзывы</a>
-        <a href="#prices" onclick="toggleMenu()">форматы и цены</a>
-        <a href="#faq" onclick="toggleMenu()">частые вопросы</a>
-        <a href="#apply" onclick="toggleMenu()">оставить заявку</a>
-      </nav>
-    </div>
-  </header>
+<div class="floating-nav">
+    <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Меню">☰</button>
+    <nav class="nav-dropdown" id="navMenu">
+      <a href="#about" onclick="toggleMenu()">обо мне</a>
+      <a href="#lessons" onclick="toggleMenu()">что будет на занятиях</a>
+      <a href="#design" onclick="toggleMenu()">оформление занятий</a>
+      <a href="#free" onclick="toggleMenu()">бесплатно</a>
+      <a href="#why" onclick="toggleMenu()">почему я</a>
+      <a href="#reviews" onclick="toggleMenu()">отзывы</a>
+      <a href="#prices" onclick="toggleMenu()">форматы и цены</a>
+      <a href="#faq" onclick="toggleMenu()">частые вопросы</a>
+      <a href="#apply" onclick="toggleMenu()">оставить заявку</a>
+    </nav>
+  </div>
 
   <div class="hero-wrap" id="about">
     <div class="container hero">
@@ -172,7 +174,7 @@
           <span class="tag">ОГЭ и ВПР</span>
           <span class="tag">онлайн</span>
         </div>
-        <a href="#apply" class="btn btn-round">оставить заявку →</a>
+        <a href="#apply" class="btn btn-round pulse-pink">оставить заявку →</a>
       </div>
       <div class="hero-photo">
         <img src="photo1.png" alt="Анастасия Владиславовна" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -196,7 +198,7 @@
 
   <div class="quote-wrap">
     <div class="quote-box">
-      <div class="quote">«учимся <span>понимать, как устроена жизнь</span>, а не угадывать ответы — так биология становится любимым предметом, а экзамен проходит без стресса»</div>
+      <div class="quote">«учимся понимать, как устроена жизнь, а не угадывать ответы — так <span>биология становится любимым предметом</span>, а экзамен проходит без стресса»</div>
     </div>
   </div>
 
@@ -253,16 +255,15 @@
   <section id="free" style="padding-top: 10px;">
     <div class="container">
       <div class="tg-banner">
-        <div style="max-width: 620px;">
+        <div style="max-width: 580px;">
           <h2 style="margin-bottom: 12px;">разборы, шпаргалки и полезности, просто так</h2>
           <p style="color: var(--muted); font-size: 13px;">В канале <b>@tusha_bio</b> я бесплатно публикую конспекты по ботанике, зоологии и анатомии, а также разборы заданий ОГЭ и ВПР. Можно зайти, сохранить нужное и пользоваться без оплаты и без записи на занятия.</p>
         </div>
-        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn btn-black">открыть канал →</a>
+        <a href="https://t.me/tusha_bio" target="_blank" rel="noopener noreferrer" class="btn btn-black btn-wide pulse-dark">открыть канал →</a>
       </div>
     </div>
   </section>
-
-  <section id="why">
+       <section id="why">
     <div class="container">
       <div class="sec-head">
         <h2>почему тебе нужно записаться ко мне</h2>
@@ -361,7 +362,7 @@
       <div class="cta-box">
         <h2 style="margin-bottom: 12px;">давай разберёмся с биологией вместе!</h2>
         <p style="color: var(--muted); max-width: 520px; margin: 0 auto 24px; font-size: 13px;">Заполните короткую анкету на бесплатный пробный онлайн-урок. Я напишу вам в мессенджере в течение дня, чтобы согласовать удобное время.</p>
-        <a href="https://forms.gle" target="_blank" rel="noopener noreferrer" class="btn btn-round">оставить заявку →</a>
+        <a href="https://forms.gle" target="_blank" rel="noopener noreferrer" class="btn btn-round pulse-pink">оставить заявку →</a>
       </div>
     </div>
   </section>
